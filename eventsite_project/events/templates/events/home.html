@@ -1,0 +1,46 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<!-- Jumbotron -->
+<div class="p-5 mb-4 bg-light rounded-3">
+  <h1 class="display-5 fw-bold">Eventos Académicos</h1>
+  <p class="col-md-8 fs-4">Descubre los próximos eventos educativos.</p>
+</div>
+
+<h2>Eventos Destacados</h2>
+
+{% if featured_events %}
+    <ul>
+        {% for event in featured_events %}
+            <li>
+                <a href="{% url 'events:detail' event.id %}">
+                    {{ event.title|upper }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay eventos destacados.</p>
+{% endif %}
+
+<hr>
+
+<h2>Todos los Eventos</h2>
+
+<ul>
+    {% for event in events %}
+        <li>
+            <strong>{{ event.title }}</strong> -
+            {{ event.date }} -
+            {{ event.location }}
+            <a href="{% url 'events:detail' event.id %}">Ver detalle</a>
+        </li>
+    {% empty %}
+        <li>No hay eventos disponibles.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
