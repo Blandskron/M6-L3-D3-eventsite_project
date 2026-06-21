@@ -1,11 +1,13 @@
 {% extends 'events/base.html' %}
 
-{% block title %}Acerca{% endblock %}
+{% block title %}Acerca | EventSite{% endblock %}
 
 {% block content %}
-
-<h2>Acerca del Portal</h2>
-
-<p>Este sitio muestra eventos académicos dinámicamente usando templates.</p>
-
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1>Acerca del portal</h1>
+    <p class="lead">EventSite reúne eventos académicos y los presenta dinámicamente mediante Django.</p>
+    <p>La aplicación utiliza el patrón MTV, vistas basadas en clases, herencia e inclusión de plantillas y archivos estáticos.</p>
+  </div>
+</div>
 {% endblock %}

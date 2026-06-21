@@ -1,0 +1,10 @@
+{% extends 'events/base.html' %}
+{% block title %}Página no encontrada | EventSite{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <p class="display-1 fw-bold text-primary">404</p>
+  <h1>Página no encontrada</h1>
+  <p class="lead">La dirección solicitada no existe o fue movida.</p>
+  <a class="btn btn-primary" href="{% url 'events:home' %}">Ir al inicio</a>
+</div>
+{% endblock %}

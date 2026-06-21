@@ -1,4 +1,24 @@
-/* Archivo estático */
 body {
-    background-color: #f8f9fa;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+.hero {
+  color: #fff;
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+}
+
+.event-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12) !important;
+}
+
+.navbar .nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .35rem;
 }

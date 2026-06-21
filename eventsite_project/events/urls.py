@@ -4,7 +4,7 @@ from . import views
 app_name = "events"
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('about/', views.about, name='about'),
-    path('event/<int:event_id>/', views.event_detail, name='detail'),
+    path('', views.HomeView.as_view(), name='home'),
+    path('about/', views.AboutView.as_view(), name='about'),
+    path('event/<int:pk>/', views.EventDetailView.as_view(), name='detail'),
 ]

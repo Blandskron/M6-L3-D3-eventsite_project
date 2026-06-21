@@ -1,15 +1,18 @@
 {% extends 'events/base.html' %}
 
-{% block title %}Detalle{% endblock %}
+{% block title %}{{ event.title }} | EventSite{% endblock %}
 
 {% block content %}
-
-<h2>{{ event.title }}</h2>
-
-<p><strong>Fecha:</strong> {{ event.date }}</p>
-<p><strong>Lugar:</strong> {{ event.location }}</p>
-<p>{{ event.description }}</p>
-
-<a href="{% url 'events:home' %}" class="btn btn-secondary">Volver</a>
-
+<article class="card shadow-sm border-0">
+  <div class="card-body p-4 p-md-5">
+    {% if event.is_featured %}<span class="badge text-bg-warning mb-2">Destacado</span>{% endif %}
+    <h1 class="card-title">{{ event.title }}</h1>
+    <dl class="row mt-4">
+      <dt class="col-sm-2">Fecha</dt><dd class="col-sm-10">{{ event.date|date:'d/m/Y' }}</dd>
+      <dt class="col-sm-2">Lugar</dt><dd class="col-sm-10">{{ event.location }}</dd>
+    </dl>
+    <p class="card-text">{{ event.description|linebreaksbr }}</p>
+    <a href="{% url 'events:home' %}" class="btn btn-outline-primary">Volver a eventos</a>
+  </div>
+</article>
 {% endblock %}

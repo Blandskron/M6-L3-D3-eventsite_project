@@ -21,3 +21,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('events.urls', namespace='events')),
 ]
+
+handler404 = 'events.views.error_404'
+handler500 = 'events.views.error_500'

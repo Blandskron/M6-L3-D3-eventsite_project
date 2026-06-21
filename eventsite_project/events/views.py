@@ -1,25 +1,39 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render
+from django.views.generic import DetailView, ListView, TemplateView
+
 from .models import Event
 
-# Página principal dinámica
-def home(request):
-    events = Event.objects.all().order_by('-date')
-    featured_events = Event.objects.filter(is_featured=True)
 
-    context = {
-        'events': events,
-        'featured_events': featured_events,
-    }
+class HomeView(ListView):
+    """Vista basada en clase con contenido dinámico y contexto adicional."""
 
-    return render(request, 'events/home.html', context)
+    model = Event
+    template_name = 'events/home.html'
+    context_object_name = 'events'
+
+    def get_queryset(self):
+        return Event.objects.all().order_by('date', 'title')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['featured_events'] = context['events'].filter(is_featured=True)
+        context['event_count'] = context['events'].count()
+        return context
 
 
-# Vista detalle con manejo de error
-def event_detail(request, event_id):
-    event = get_object_or_404(Event, id=event_id)
-    return render(request, 'events/detail.html', {'event': event})
+class EventDetailView(DetailView):
+    model = Event
+    template_name = 'events/detail.html'
+    context_object_name = 'event'
 
 
-# Página estática
-def about(request):
-    return render(request, 'events/about.html')
+class AboutView(TemplateView):
+    template_name = 'events/about.html'
+
+
+def error_404(request, exception):
+    return render(request, 'events/404.html', status=404)
+
+
+def error_500(request):
+    return render(request, 'events/500.html', status=500)

@@ -1,0 +1,10 @@
+{% extends 'events/base.html' %}
+{% block title %}Error interno | EventSite{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <p class="display-1 fw-bold text-danger">500</p>
+  <h1>Ocurrió un error inesperado</h1>
+  <p class="lead">Intenta nuevamente en unos minutos.</p>
+  <a class="btn btn-primary" href="{% url 'events:home' %}">Ir al inicio</a>
+</div>
+{% endblock %}

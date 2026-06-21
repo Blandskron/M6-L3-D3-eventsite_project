@@ -1,0 +1,15 @@
+<article class="card h-100 border-0 shadow-sm event-card">
+  <div class="card-body d-flex flex-column">
+    {% if featured %}
+      <span class="badge text-bg-warning align-self-start mb-2">Destacado</span>
+    {% elif event.is_featured %}
+      <span class="badge text-bg-info align-self-start mb-2">Recomendado</span>
+    {% else %}
+      <span class="badge text-bg-secondary align-self-start mb-2">Evento</span>
+    {% endif %}
+    <h3 class="h5 card-title">{{ event.title|capfirst }}</h3>
+    <p class="text-secondary mb-2">{{ event.date|date:'d/m/Y' }} · {{ event.location }}</p>
+    <p class="card-text">{{ event.description|truncatewords:18 }}</p>
+    <a class="btn btn-primary mt-auto align-self-start" href="{{ event.get_absolute_url }}">Ver detalle</a>
+  </div>
+</article>

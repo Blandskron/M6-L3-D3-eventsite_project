@@ -1,129 +1,67 @@
-## Paso a paso para crear el proyecto `eventsite_project`
+# EventSite — portal dinámico de eventos
 
-1. Crear entorno virtual
+Aplicación Django que publica eventos académicos con páginas responsivas, contenido dinámico, plantillas heredadas y componentes reutilizables de Bootstrap.
 
-```bash
-python -m venv venv
-```
+## Puesta en marcha
 
-2. Activar entorno virtual (Windows)
-
-```bash
-venv\Scripts\activate
-```
-
-3. Actualizar pip
-
-```bash
-python -m pip install --upgrade pip
-```
-
-4. Instalar Django
-
-```bash
-pip install django
-```
-
-5. Verificar instalación
-
-```bash
-django-admin --version
-```
-
-6. Crear proyecto
-
-```bash
-django-admin startproject eventsite_project
-```
-
-7. Entrar al proyecto
-
-```bash
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 cd eventsite_project
-```
-
-8. Crear aplicación
-
-```bash
-python manage.py startapp events
-```
-
-9. Registrar app en `eventsite_project/settings.py`
-
-```python
-INSTALLED_APPS = [
-    ...
-    'events',
-]
-```
-
-10. Configurar archivos estáticos en `eventsite_project/settings.py`
-
-```python
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [
-    BASE_DIR / "static",
-]
-```
-
-11. Crear archivos de la app `events`
-
-* `events/models.py`
-* `events/views.py`
-* `events/urls.py`
-
-12. Crear templates
-    Crear carpeta:
-    `events/templates/events/`
-    Crear archivos:
-
-* `base.html`
-* `home.html`
-* `detail.html`
-* `about.html`
-
-13. Crear carpeta de estáticos
-    Crear:
-    `static/css/style.css`
-
-14. Conectar rutas en `eventsite_project/urls.py`
-
-```python
-from django.contrib import admin
-from django.urls import path, include
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('events.urls', namespace='events')),
-]
-```
-
-15. Crear migraciones
-
-```bash
-python manage.py makemigrations
-```
-
-16. Aplicar migraciones
-
-```bash
 python manage.py migrate
-```
-
-17. Crear superusuario (opcional)
-
-```bash
-python manage.py createsuperuser
-```
-
-18. Ejecutar servidor
-
-```bash
+python manage.py createsuperuser  # opcional
 python manage.py runserver
 ```
 
-19. Abrir en navegador
+Rutas: inicio `http://127.0.0.1:8000/`, acerca de `http://127.0.0.1:8000/about/` y administración `http://127.0.0.1:8000/admin/`.
 
-* Inicio: `http://127.0.0.1:8000/`
-* Acerca: `http://127.0.0.1:8000/about/`
-* Admin: `http://127.0.0.1:8000/admin/`
+## Correspondencia con la pauta
+
+| Requisito | Implementación |
+|---|---|
+| 3.1 Contenido estático | `STATIC_URL`, `STATICFILES_DIRS` y `static/css/style.css` cargado con `{% static %}`. |
+| Navbar, Jumbotron y Footer | Componentes Bootstrap en `partials/navbar.html`, el hero de `home.html` y `partials/footer.html`. |
+| Responsividad y navegación | Grid Bootstrap, `meta viewport`, navbar colapsable, etiquetas `{% url %}` y `get_absolute_url()`. |
+| 3.2 Contenido dinámico | `HomeView` consulta eventos; `EventDetailView` obtiene uno por clave primaria; variables y filtros se renderizan en templates. |
+| Páginas parciales | Inclusiones `{% include %}` para navbar, footer y tarjetas. |
+| Vistas y herencia de vistas | Vistas basadas en clase que heredan de `ListView`, `DetailView` y `TemplateView`; `super()` amplía el contexto. |
+| 3.3 Herencia de plantillas | `base.html` define `title`, `content` y `scripts`; las páginas usan `{% extends %}` y sobrescriben bloques. |
+| 3.4 Control en plantillas | `{% for %}`, `{% empty %}`, `{% if %}`, `{% elif %}`, `{% else %}`, filtros `date`, `truncatewords`, `capfirst`, `linebreaksbr` y `pluralize`. |
+| Modelo | `Event`, migraciones, representación, orden, URL canónica y administración configurable. |
+| Manejo de errores y `raise` | `DetailView` genera 404 para identificadores inexistentes, existen handlers/templates para 404 y 500, y `Event.clean()` lanza `ValidationError` ante un destacado inválido. |
+| Pruebas | Cobertura de modelo, admin, contexto, contenido, navegación, estados vacíos y 404. |
+
+### MTV frente a MVC
+
+Django denomina **Model–Template–View (MTV)** a su organización: el modelo representa datos, el template presenta la interfaz y la vista coordina la petición. Es equivalente práctico a MVC, donde la vista de Django cumple gran parte del rol de controlador y el template cumple el rol de vista.
+
+### Notas sobre la pauta
+
+- El lenguaje de templates de Django ofrece `for`, `if/elif/else` y `{% empty %}`, pero deliberadamente **no incluye `while`** para evitar lógica compleja en la capa de presentación.
+- Los generadores y la sentencia `from ... import ...` pertenecen a Python, no al lenguaje de plantillas. En este proyecto se usa `from .models import Event`; los `QuerySet` se evalúan de forma diferida e iterable.
+- La resolución busca primero los directorios configurados en `TEMPLATES["DIRS"]` y luego, con `APP_DIRS=True`, los directorios `templates/` de las aplicaciones instaladas. El namespace `events/` evita colisiones.
+
+## Verificación
+
+```powershell
+python manage.py check
+python manage.py makemigrations --check
+python manage.py test
+```
+
+## Ejecución con Docker
+
+La imagen instala las dependencias, el entrypoint aplica las migraciones y Docker Compose conserva SQLite en un volumen nombrado.
+
+```powershell
+docker compose up --build
+```
+
+Abre `http://localhost:8000/`. Para detener los servicios:
+
+```powershell
+docker compose down
+```
+
+Para eliminar también la base de datos persistente, usa explícitamente `docker compose down --volumes`.
